@@ -38,17 +38,18 @@ const server = spawn('python3', ['-m', 'http.server', '3180', '--bind', '127.0.0
     const copy=await page.locator('#hero .hero-copy').boundingBox();
     assert.ok(Math.abs(button.width-copy.width)<1,'full-width primary button');
    }
-   for(const action of ['#hero .hero-buttons>.button','#hero .hero-consultation']) {
-    await page.locator(action).click();
-    assert.equal(await page.locator('#callback').evaluate(e=>e.open),true);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator(action).evaluate(e=>e===document.activeElement),true);
-   }
+   assert.match(await page.locator('#hero .hero-buttons>.button').getAttribute('href'),/^tel:/);
+   const action=page.locator('#hero .hero-consultation');
+   await action.click();
+   assert.equal(await page.locator('#messengers').evaluate(e=>e.open),true);
+   assert.equal(await page.locator('#messengers form,#callback').count(),0);
+   await page.keyboard.press('Escape');
+   assert.equal(await action.evaluate(e=>e===document.activeElement),true);
    console.log('PASS: hero at '+width+'px');
   }
   await page.evaluate(()=>window.pnp.updatePhone('+79990001122','+7 (999) 000-11-22'));
   assert.ok(await page.locator('a[href^="tel:"]').evaluateAll(xs=>xs.every(x=>x.getAttribute('href')==='tel:+79990001122')));
-  assert.equal(await page.locator('#hero [data-phone]').innerText(),'+7 (999) 000-11-22');
+  assert.equal(await page.locator('#hero .on-duty [data-phone]').innerText(),'+7 (999) 000-11-22');
   console.log('PASS: synchronized phones');
  } finally {if(browser)await browser.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
