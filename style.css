@@ -56,7 +56,7 @@
  #hero .hero-buttons{gap:12px;align-items:stretch}
  #hero .hero-buttons>.button{min-height:56px;font-size:20px;padding:13px 20px}
  #hero .hero-consultation{align-self:flex-start;font-size:16px;gap:14px}
- #hero .hero-photo{height:auto;aspect-ratio:1.65;object-fit:cover;object-position:center 30%}
+ #hero .hero-photo{height:auto;aspect-ratio:1.65;object-fit:cover;object-position:center top}
  #hero .on-duty{font-size:18px;margin-top:10px}
 }
 
