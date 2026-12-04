@@ -3,7 +3,7 @@ const load = async file => { const r = await fetch(`data/${file}.json`); if (!r.
 try {
 const [config, content, team, reviews, view] = await Promise.all(['config','content','specialist','reviews','view'].map(load));
 const block = n => content.find(b => b.number === n).markdown;
-const nav = [['services','Услуги'],['specialists','Врачи'],['prices','Стоимость'],['reviews','Отзывы'],['license','Лицензия'],['faq','Вопросы'],['contacts','Контакты']];
+const nav = [['services','Услуги'],['specialists','Специалисты'],['prices','Стоимость'],['reviews','Отзывы'],['license','Лицензия'],['faq','Вопросы'],['contacts','Контакты']];
 const navHTML = () => nav.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');
 const phone = (label, classes='') => `<a class="${classes}" data-phone href="tel:${esc(config.contacts.phone)}">${esc(label || config.contacts.phoneDisplay)}</a>`;
 const cta = (label='Вызвать врача',secondary=false) => `<a class="button ${secondary?'secondary':''}" data-phone href="tel:${esc(config.contacts.phone)}">${label}<svg class="button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>`;
@@ -62,11 +62,11 @@ const specialistCards = team.specialists.map(({name, position, image: photo}) =>
 const specialists = wrap('specialists', 'Команда', 'Выездная команда', `
   <div class="rail-toolbar">
     <div class="rail-controls">
-      <button aria-label="Предыдущие врачи" data-scroll="team:-1">←</button>
-      <button aria-label="Следующие врачи" data-scroll="team:1">→</button>
+      <button aria-label="Предыдущие специалисты" data-scroll="team:-1">←</button>
+      <button aria-label="Следующие специалисты" data-scroll="team:1">→</button>
     </div>
   </div>
-  <div id="team-rail" class="rail" tabindex="0" aria-label="Врачи выездной службы, прокрутка стрелками">
+  <div id="team-rail" class="rail" tabindex="0" aria-label="Специалисты выездной службы, прокрутка стрелками">
     ${specialistCards}
   </div>`, 'white');
 const protocol=wrap('protocol','Медицинский протокол','Комплексная медицинская помощь',`<div class="split"><div><ol class="protocol-list">${block(10).match(/^- \d\d.+$/gm).map(s=>`<li>${esc(s.slice(4))}</li>`).join('')}</ol><div class="quality"><img src="assets/icons/shield.svg" width="32" height="32" alt=""><div><h3>Контроль качества препаратов</h3><p>Государственная маркировка препаратов и расходных материалов в ГИС МТ «Честный ЗНАК»</p></div></div></div>${image('afd892dce1-ps-kap.png','Проведение медицинской процедуры','scene')}</div>`,'dark');

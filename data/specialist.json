@@ -8,17 +8,17 @@
     },
     {
       "id": "field-doctor-3",
-      "position": "Врач выездной службы",
+      "position": "Специалист выездной службы",
       "image": "assets/team/v3.webp"
     },
     {
       "id": "field-doctor-2",
-      "position": "Врач выездной службы",
+      "position": "Специалист выездной службы",
       "image": "assets/team/v2.webp"
     },
     {
       "id": "field-doctor-1",
-      "position": "Врач выездной службы",
+      "position": "Специалист выездной службы",
       "image": "assets/team/v1.webp"
     }
   ]
