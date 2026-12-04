@@ -51,7 +51,24 @@ const stat = `<aside id="statistics" class="container statistics"><div><strong>$
 const services=wrap('services','Услуги','Помощь в домашних условиях',cards(bodyAfterTitle(7).replace('только при только при','только при'),'services'));
 const formatText=bodyAfterTitle(8), formatNote=formatText.slice(formatText.indexOf('Окончательное решение'));
 const format=wrap('format','Безопасный формат','Дом или стационар: врач определит безопасный формат помощи',cards(formatText.slice(0,formatText.indexOf('Окончательное решение')).replace('Первичная точка принятия решенияОсмотр','Первичная точка принятия решения — осмотр'),'format')+`<p class="price-note">${esc(formatNote)}</p>`,'sage');
-const specialists=wrap('specialists','Команда','Специалисты клиники',`<div class="rail-toolbar"><p class="muted">Опыт, внимание и медицинская забота</p><div class="rail-controls"><button aria-label="Предыдущие специалисты" data-scroll="team:-1">←</button><button aria-label="Следующие специалисты" data-scroll="team:1">→</button></div></div><div id="team-rail" class="rail" tabindex="0" aria-label="Специалисты; прокрутка стрелками">${team.specialists.map(d=>`<article class="doctor card"><img src="${esc(d.image)}" alt="${esc(d.name)}" loading="lazy" width="320" height="360"><div><p class="experience">Стаж: ${esc(d.experience)}</p><h3>${esc(d.name)}</h3><p>${esc(d.position)}</p></div></article>`).join('')}</div>`,'white');
+const specialistCards = team.specialists.map(({name, position, image: photo}) => `
+  <article class="doctor card">
+    <img src="${esc(photo)}" alt="${esc(name ?? position)}" loading="lazy" width="320" height="360">
+    <div>
+      <h3>${esc(name ?? position)}</h3>
+      ${name ? `<p>${esc(position)}</p>` : ''}
+    </div>
+  </article>`).join('');
+const specialists = wrap('specialists', 'Команда', 'Выездная команда', `
+  <div class="rail-toolbar">
+    <div class="rail-controls">
+      <button aria-label="Предыдущие врачи" data-scroll="team:-1">←</button>
+      <button aria-label="Следующие врачи" data-scroll="team:1">→</button>
+    </div>
+  </div>
+  <div id="team-rail" class="rail" tabindex="0" aria-label="Врачи выездной службы, прокрутка стрелками">
+    ${specialistCards}
+  </div>`, 'white');
 const protocol=wrap('protocol','Медицинский протокол','Комплексная медицинская помощь',`<div class="split"><div><ol class="protocol-list">${block(10).match(/^- \d\d.+$/gm).map(s=>`<li>${esc(s.slice(4))}</li>`).join('')}</ol><div class="quality"><img src="assets/icons/shield.svg" width="32" height="32" alt=""><div><h3>Контроль качества препаратов</h3><p>Государственная маркировка препаратов и расходных материалов в ГИС МТ «Честный ЗНАК»</p></div></div></div>${image('afd892dce1-ps-kap.png','Проведение медицинской процедуры','scene')}</div>`,'dark');
 const prices=wrap('prices','Стоимость','Комплексные варианты помощи',(()=>{const text=bodyAfterTitle(11), note=text.slice(text.indexOf('Точный состав терапии')); return cards(text.slice(0,text.indexOf('Точный состав терапии')),'prices')+`<p class="price-note">${esc(note)}</p>`;})());
 const reviewsSection=wrap('reviews','Опыт пациентов','Отзывы с независимых ресурсов',`<div class="ratings">${reviews.aggregators.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(a.name)}</strong><span>★ ${esc(a.score)}</span></a>`).join('')}</div><div class="rail-toolbar"><p class="muted">${uniqueReviews.length} отзывов</p><div class="rail-controls"><button aria-label="Предыдущие отзывы" data-scroll="reviews:-1">←</button><button aria-label="Следующие отзывы" data-scroll="reviews:1">→</button></div></div><div id="reviews-rail" class="rail" tabindex="0" aria-label="Отзывы; прокрутка стрелками">${reviewHTML}</div>`,'white');
