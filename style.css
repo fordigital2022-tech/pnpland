@@ -64,3 +64,8 @@
 
 /* Show the complete situations photo inside its own rounded frame. */
 #situations .scene{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+
+/* Contact actions: calls and a messenger chooser, with no lead forms. */
+.messenger-links{display:flex;flex-wrap:wrap;gap:12px}.messenger-links .button{flex:1;justify-content:center}
+#consult .split>div:last-child>.button{margin:0 12px 12px 0}
+@media(max-width:767px){#consult .split>div:last-child>.button{width:100%;margin-right:0}}
