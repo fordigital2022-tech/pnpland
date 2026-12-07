@@ -8,16 +8,19 @@
     },
     {
       "id": "field-doctor-3",
+      "name": "Иванько Людмила Владимировна",
       "position": "Врач выездной службы",
       "image": "assets/team/v3.webp"
     },
     {
       "id": "field-doctor-2",
-      "position": "Врач выездной службы",
+      "name": "Овчинин Антон Александрович",
+      "position": "Администратор выездной службы",
       "image": "assets/team/v2.webp"
     },
     {
       "id": "field-doctor-1",
+      "name": "Звягина Елена Александровна",
       "position": "Врач выездной службы",
       "image": "assets/team/v1.webp"
     }

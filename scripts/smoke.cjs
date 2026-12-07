@@ -24,7 +24,7 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
    await page.evaluate(async()=>{for(const img of document.images)if(img.src)img.loading='eager';await Promise.all([...document.images].filter(x=>x.src).map(i=>i.decode()));});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow at ${width}`);
   }
-  console.log('PASS: section order, 5 services, full 3 packages, 4 field doctors, 20 unique reviews, 5 ratings, 8 FAQs; images and responsive widths 320–1920.');
+  console.log('PASS: section order, 5 services, full 3 packages, 4 field team members, 20 unique reviews, 5 ratings, 8 FAQs; images and responsive widths 320–1920.');
   await page.locator('details summary').first().focus();await page.keyboard.press('Enter');assert.equal(await page.locator('details').first().getAttribute('open'),'');
   const rail=page.locator('#team-rail');await rail.focus();await page.keyboard.press('ArrowRight');assert.ok(await rail.evaluate(el=>el.scrollLeft)>0);
   await page.locator('[data-sheet="1"]').click();assert.match(await page.locator('#license-sheet').getAttribute('src'),/4ff7489b45/);
