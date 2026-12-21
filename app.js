@@ -38,10 +38,13 @@ const reviewHTML = uniqueReviews.map(r=>`<article class="card review" tabindex="
 const logo = `<img class="logo" src="assets/brand/pnp-logo-transparent.png" alt="ПНП — Первая наркологическая помощь" width="260" height="100">`;
 const administratorPhoto = 'operator.webp';
 const administratorPhotoAlt = 'Администратор клиники разговаривает по телефону';
+const withdrawalPrice = block(7).match(/### Вывод из запоя на дому[^#]*?(от [\d ]+ ₽)/)[1];
 const hero = `<section class="hero" id="hero">
 <div class="intro"><div class="area">Круглосуточно • Москва и область</div>
 <h1>Нарколог<br>на дом</h1>
-<p>Уточним время приезда и стоимость по телефону</p>
+<p class="offer">Вывод из запоя <strong>${withdrawalPrice}</strong></p>
+<p class="dispatch">Врач выезжает <b>в течение 5 минут</b> после подтверждения вызова.</p>
+<a class="followup" href="#prices">Сопровождение после процедуры до 2 дней ↓</a>
 <div class="actions">${cta()}<a href="#services">Узнать стоимость</a></div>
 <ul class="benefits">
  <li><img src="assets/icons/lock.svg" alt="">Конфиденциально</li>
@@ -57,7 +60,7 @@ const steps = [
 ];
 const processSection = `<section id="steps" class="sage"><div class="container"><h2>Как проходит вызов</h2><ol>${steps.map(([label,path],i)=>`<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>0${i+1} &nbsp;${label}</li>`).join('')}</ol></div></section>`;
 const situations=wrap('situations','Когда нужна помощь','Когда стоит обратиться за помощью',`<div class="split"><ol class="situations">${block(4).match(/^\d\d\. .+$/gm).map(s=>`<li>${esc(s.slice(4))}</li>`).join('')}</ol>${image('at-home.webp','Мужчина со стаканом воды дома','scene')}</div>`,'white');
-const promo = `<aside id="promotion" class="container promotion"><div><p class="eyebrow">Круглосуточная помощь</p><h2>Выезд врача-нарколога на дом</h2><p>Узнайте стоимость и условия выезда у дежурного специалиста.</p></div>${cta('Уточнить условия',true)}</aside>`;
+const promo = `<aside id="promotion" class="container promotion"><div><p class="eyebrow">Круглосуточная помощь</p><h2>Сколько будет стоить помощь?</h2><p>Назовите адрес и расскажите о состоянии пациента. Уточним время приезда и предварительную стоимость.</p></div>${cta('Обсудить ситуацию',true)}</aside>`;
 const stat = `<aside id="statistics" class="container statistics"><div><strong>${esc(view.statistics.number)}</strong><p>${esc(view.statistics.caption)}</p></div><div><p>${esc(view.statistics.description)}</p><small>${esc(view.statistics.attribution)}</small></div></aside>`;
 const services=wrap('services','Услуги','Стоимость помощи',cards(bodyAfterTitle(7).replace('только при только при','только при'),'services'));
 const formatText=bodyAfterTitle(8), formatNote=formatText.slice(formatText.indexOf('Окончательное решение'));
@@ -82,7 +85,7 @@ const specialists = wrap('specialists', 'Команда', 'Выездная ко
   </div>`, 'white');
 const protocolItems = block(10).match(/^- \d\d.+$/gm);
 const protocol=wrap('protocol','Медицинский протокол','Комплексная медицинская помощь',`<div class="split"><div><ol class="protocol-list">${protocolItems.map(s=>`<li>${esc(s.slice(4))}</li>`).join('')}</ol><div class="quality"><img src="assets/icons/shield.svg" width="32" height="32" alt=""><div><h3>Контроль качества препаратов</h3><p>Государственная маркировка препаратов и расходных материалов в ГИС МТ «Честный ЗНАК»</p></div></div></div>${image('equipment.webp','Оборудование для осмотра на дому','scene')}</div>`,'dark');
-const prices=wrap('prices','Стоимость','Комплексные варианты помощи',(()=>{const text=bodyAfterTitle(11), note=text.slice(text.indexOf('Точный состав терапии')); return cards(text.slice(0,text.indexOf('Точный состав терапии')),'prices')+`<p class="price-note">${esc(note)}</p>`;})());
+const prices=wrap('prices','Стоимость','Программы вывода из запоя',(()=>{const text=bodyAfterTitle(11), note=text.slice(text.indexOf('Точный состав терапии')); return `<p class="included">Во все программы входят выезд врача, осмотр и наблюдение во время процедуры. Окончательную стоимость врач определит после осмотра.</p>`+cards(text.slice(0,text.indexOf('Точный состав терапии')),'prices')+`<p class="price-note">${esc(note)}</p>`;})());
 const reviewsSection=wrap('reviews','Опыт пациентов','Отзывы с независимых ресурсов',`<div class="ratings">${reviews.aggregators.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(a.name)}</strong><span>★ ${esc(a.score)}</span></a>`).join('')}</div><div class="rail-toolbar"><p class="muted">${uniqueReviews.length} отзывов</p><div class="rail-controls"><button aria-label="Предыдущие отзывы" data-scroll="reviews:-1">←</button><button aria-label="Следующие отзывы" data-scroll="reviews:1">→</button></div></div><div id="reviews-rail" class="rail" tabindex="0" aria-label="Отзывы; прокрутка стрелками">${reviewHTML}</div>`,'white');
 const trustFacts = [
  ['10+ лет','опыта работы клиники','M5 5h14v16H5zM9 5V3h6v2M8 10h8M8 14h4M14 17l2 2 5-6'],
@@ -118,7 +121,9 @@ for(const card of document.querySelectorAll('.services .card,.prices .card')){
  const price=[...card.querySelectorAll('p')].find(p=>p.textContent.includes('₽'));
  const link=price.querySelector('a');
  if(link)card.append(link);
- summary.innerHTML=`<b>${heading.innerHTML}</b><strong>${price.textContent.trim()}</strong><span aria-hidden="true">+</span>`;
+ const support = [...card.querySelectorAll('li')].find(li=>li.textContent.startsWith('Сопровождение'));
+ const caption = card.closest('#prices') ? (support?.textContent || 'Поддержка до 12 часов после обращения') : '';
+ summary.innerHTML=`<b>${heading.innerHTML}${caption ? '<small>'+esc(caption)+'</small>' : ''}</b><strong>${price.textContent.trim()}</strong><span aria-hidden="true">+</span>`;
  heading.remove();price.remove();card.querySelector('.card-number').remove();
  detail.append(summary,...card.children);card.append(detail);
 }

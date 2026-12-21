@@ -120,3 +120,10 @@ h1{font-size:clamp(51px,15vw,84px);margin:14px 0 18px}
  .benefits li,.benefits a{flex-direction:column;gap:4px}
  .benefits img{width:22px;height:22px}
 }
+.intro .offer{font-size:clamp(20px,2vw,30px);margin-bottom:12px}
+.offer strong{color:var(--forest);white-space:nowrap;font-weight:800}
+.intro .dispatch,.followup{font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:26em;margin-bottom:8px}
+.followup{display:inline-block;color:var(--forest);font-weight:600;margin-bottom:26px;text-decoration-thickness:1px}
+#prices .included{max-width:760px;margin:0 0 18px}
+#prices summary small{display:block;margin-top:5px;font-size:14px;font-weight:500}
+@media(max-width:767px){.followup{font-size:14px;margin-bottom:19px}#prices summary small{margin-bottom:6px}}
