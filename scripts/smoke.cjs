@@ -30,6 +30,11 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
    assert.equal(await page.locator('#steps svg').first().evaluate(el=>getComputedStyle(el).animationName),'none');
    await page.emulateMedia({reducedMotion:'no-preference'});
   }
+  assert.deepEqual(await page.locator('#services summary strong,#prices summary strong').allTextContents(),
+    ['1 600','3 400','4 900','3 650','14 800','3 400','6 700','11 350'].map(n=>'от '+n+' ₽'));
+  assert.equal(await page.locator('#hero .offer strong').textContent(),'от 3 400 ₽');
+  assert.equal(await page.locator('#prices summary small').count(),3);
+  assert.equal(await page.locator('#prices li').filter({hasText:'в течение 5 минут'}).count(),3);
   const expectedPackages=[8,10,10];
   for(let i=0;i<3;i++)assert.equal(await page.locator('#prices .card').nth(i).locator('li').count(),expectedPackages[i]);
   for(const width of [320,375,768,1440,1920]){
