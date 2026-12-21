@@ -53,12 +53,12 @@ const hero = `<section class="hero" id="hero">
 </ul></div>
 <img class="bag" src="assets/bag.webp" alt="Медицинская сумка и фонендоскоп" fetchpriority="high"></section>`;
 const steps = [
- ['Звонок','M7 3 4 4Q1 6 6 14T19 22L22 18 16 14 14 16Q10 14 8 10L10 8Z'],
- ['Выезд','M3 16V5H14V16H9M14 9H18L22 14V17H20M3 16H5M14 16H16M8 8V13M5.5 10.5H10.5M9 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
- ['Осмотр','M5 3H2V8a5 5 0 0 0 10 0V3H9M7 13V15a6 6 0 0 0 12 0V11M21 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
- ['Рекомендации','M9 4H4V22H20V4H15M9 2H15V6H9ZM8 13L11 16 16 10']
+ ['Звонок','M5 3h2a1 1 0 0 1 1 .8l1 4a1 1 0 0 1-.3 1L7 10.4a16 16 0 0 0 6.6 6.6l1.6-1.7a1 1 0 0 1 1-.3l4 1a1 1 0 0 1 .8 1v2a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z'],
+ ['Выезд','M4 17H2V6a1 1 0 0 1 1-1h11v12H8M14 9h4l4 5v3h-2M14 17h2M8 8v5M5.5 10.5h5M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
+ ['Осмотр и помощь','M5 3H3v5a5 5 0 0 0 10 0V3h-2M5 2v2m6-2v2M8 13v2.5a5.5 5.5 0 0 0 11 0V12M21.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0'],
+ ['Рекомендации','M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M10 2h4a2 2 0 0 1 0 4h-4a2 2 0 0 1 0-4ZM8 13l3 3 5-6']
 ];
-const processSection = `<section id="steps" class="sage"><div class="container"><h2>Как проходит вызов</h2><ol>${steps.map(([label,path],i)=>`<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>0${i+1} &nbsp;${label}</li>`).join('')}</ol></div></section>`;
+const processSection = `<section id="steps" class="sage"><div class="container"><h2>Как проходит вызов</h2><ol>${steps.map(([label,path],i)=>`<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>0${i+1} ${label}</li>`).join('')}</ol></div></section>`;
 const situations=wrap('situations','Когда нужна помощь','Когда стоит обратиться за помощью',`<div class="split"><ol class="situations">${block(4).match(/^\d\d\. .+$/gm).map(s=>`<li>${esc(s.slice(4))}</li>`).join('')}</ol>${image('at-home.webp','Мужчина со стаканом воды дома','scene')}</div>`,'white');
 const promo = `<aside id="promotion" class="container promotion"><div><p class="eyebrow">Круглосуточная помощь</p><h2>Сколько будет стоить помощь?</h2><p>Назовите адрес и расскажите о состоянии пациента. Уточним время приезда и предварительную стоимость.</p></div>${cta('Обсудить ситуацию',true)}</aside>`;
 const stat = `<aside id="statistics" class="container statistics"><div><strong>${esc(view.statistics.number)}</strong><p>${esc(view.statistics.caption)}</p></div><div><p>${esc(view.statistics.description)}</p><small>${esc(view.statistics.attribution)}</small></div></aside>`;

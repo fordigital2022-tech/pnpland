@@ -25,7 +25,9 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
    await page.locator('#steps').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
    await page.waitForSelector('#steps .play');
    const delays=await page.locator('#steps svg').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).animationDelay));
-   assert.deepEqual(delays,['0s','1.1s','2.2s','3.3s']);
+   assert.deepEqual(delays,width===390 ? ['0s','0.5s','1s','1.5s'] : ['0s','0.85s','1.7s','2.55s']);
+   assert.match(await page.locator('#steps li').nth(2).textContent(),/Осмотр и помощь/);
+   assert.equal(await page.locator('#steps svg').last().evaluate(el=>getComputedStyle(el).transform),'none');
    await page.emulateMedia({reducedMotion:'reduce'});
    assert.equal(await page.locator('#steps svg').first().evaluate(el=>getComputedStyle(el).animationName),'none');
    await page.emulateMedia({reducedMotion:'no-preference'});
