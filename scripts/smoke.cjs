@@ -16,7 +16,10 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
   await page.goto('http://127.0.0.1:3177');await page.waitForSelector('h1');
   assert.equal(await page.locator('h1').count(),1);
   for(const [selector,count] of [['#services .card',5],['#prices .card',3],['.doctor',4],['.review',20],['#faq details',8],['.ratings a',5]])assert.equal(await page.locator(selector).count(),count,selector);
-  assert.deepEqual(await page.locator('main>section,main>aside').evaluateAll(xs=>xs.map(x=>x.id)),['hero', 'steps', 'services', 'prices', 'situations', 'format', 'protocol', 'results', 'family', 'specialists', 'reviews', 'trust', 'statistics', 'promotion', 'license', 'faq', 'consult']);
+  assert.deepEqual(await page.locator('main>section,main>aside').evaluateAll(xs=>xs.map(x=>x.id)),['hero', 'steps', 'services', 'prices', 'situations', 'protocol', 'results', 'family', 'specialists', 'reviews', 'trust', 'statistics', 'promotion', 'license', 'faq', 'consult']);
+  assert.equal(await page.locator('#hero .benefits li').count(),3);
+  assert.equal(await page.locator('#trust .facts svg').count(),3);
+  assert.equal(await page.locator('#steps li').count(),4);
   const expectedPackages=[8,10,10];
   for(let i=0;i<3;i++)assert.equal(await page.locator('#prices .card').nth(i).locator('li').count(),expectedPackages[i]);
   for(const width of [320,375,768,1440,1920]){

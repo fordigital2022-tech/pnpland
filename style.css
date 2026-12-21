@@ -69,3 +69,38 @@ h1{font-size:clamp(51px,15vw,84px);margin:14px 0 18px}
 #steps li:not(:last-child):after{left:18px;top:43px;width:0;height:18px;border-left:2px dashed #70a69c;border-top:0}
 .card summary{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:17px}.card summary strong{margin:0;color:var(--forest)}.card summary span{grid-column:2;grid-row:1/3}
 }
+.benefits{display:flex;flex-wrap:wrap;gap:12px 1.3vw;list-style:none;padding:22px 0 0;margin:28px 0 0;border-top:1px solid var(--border);font-size:clamp(13px,1.07vw,16px);font-weight:600}
+.benefits li,.benefits a{display:flex;align-items:center;gap:6px}
+.benefits img{width:20px;height:20px}
+#situations .scene,#protocol .scene,#family .scene{object-fit:cover;aspect-ratio:5/4;height:auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:32px}
+.facts>div{padding:0 3vw;border-left:1px solid #00776c40}
+.facts>div:first-child{border:0;padding-left:0}
+.facts svg{display:block;width:40px;height:40px;color:var(--forest)}
+.facts strong{display:block;font-size:clamp(44px,5vw,72px);letter-spacing:-.06em}
+.facts p{margin:0;font-weight:600}
+#trust a{color:var(--forest);font-weight:700}
+@media(max-width:767px){
+ .benefits{font-size:12px;gap:10px 14px;margin-top:16px;padding-top:14px}
+ .benefits img{width:16px;height:16px}
+ .facts{display:block}
+ .facts>div,.facts>div:first-child{display:grid;grid-template-columns:32px 1fr;gap:0 18px;align-items:center;border:0;border-bottom:1px solid #00776c40;padding:16px 0}
+ .facts svg{grid-row:span 2;width:32px;height:32px}
+ .facts strong{font-size:36px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #steps li{--delay:0s;--start:scaleX(0)}
+ #steps li:nth-child(2){--delay:.48s}
+ #steps li:nth-child(3){--delay:.96s}
+ #steps li:nth-child(4){--delay:1.44s}
+ #steps .play svg{animation:stepPulse .68s ease-out var(--delay) backwards}
+ #steps .play li:not(:last-child):after{transform-origin:top left;animation:connect .4s ease-out calc(var(--delay) + .2s) backwards}
+ @media(max-width:767px){#steps li{--start:scaleY(0)}}
+}
+@keyframes stepPulse{0%{opacity:.3;transform:translateY(7px) scale(.85)}50%{color:var(--forest);transform:scale(1.13)}100%{transform:none}}
+@keyframes connect{from{transform:var(--start)}}
+@media(max-width:480px){
+ .benefits{display:grid;grid-template-columns:auto auto auto;gap:4px;font-size:clamp(10px,2.95vw,13px)}
+ .benefits li,.benefits a{flex-direction:column;gap:4px}
+ .benefits img{width:22px;height:22px}
+}
