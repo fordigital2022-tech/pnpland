@@ -15,8 +15,8 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
   page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:3177/'))outbound.push(r.url());});
   await page.goto('http://127.0.0.1:3177');await page.waitForSelector('h1');
   assert.equal(await page.locator('h1').count(),1);
-  for(const [selector,count] of [['#services .card',5],['#prices .card',3],['.doctor',4],['.review',20],['details',8],['.ratings a',5]])assert.equal(await page.locator(selector).count(),count,selector);
-  assert.deepEqual(await page.locator('main>section,main>aside').evaluateAll(xs=>xs.map(x=>x.id)),['hero','situations','promotion','statistics','services','format','specialists','protocol','prices','reviews','trust','results','family','license','faq','consult']);
+  for(const [selector,count] of [['#services .card',5],['#prices .card',3],['.doctor',4],['.review',20],['#faq details',8],['.ratings a',5]])assert.equal(await page.locator(selector).count(),count,selector);
+  assert.deepEqual(await page.locator('main>section,main>aside').evaluateAll(xs=>xs.map(x=>x.id)),['hero', 'steps', 'services', 'prices', 'situations', 'format', 'protocol', 'results', 'family', 'specialists', 'reviews', 'trust', 'statistics', 'promotion', 'license', 'faq', 'consult']);
   const expectedPackages=[8,10,10];
   for(let i=0;i<3;i++)assert.equal(await page.locator('#prices .card').nth(i).locator('li').count(),expectedPackages[i]);
   for(const width of [320,375,768,1440,1920]){
@@ -31,7 +31,7 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
   await page.locator('.license-zoom').click();assert.equal(await page.locator('#image-dialog').evaluate(e=>e.open),true);await page.keyboard.press('Escape');assert.equal(await page.locator('.license-zoom').evaluate(e=>e===document.activeElement),true);
   assert.equal(await page.locator('form,#callback,[data-form],[data-callback]').count(),0);
   assert.ok(await page.locator('a.button[data-phone]').evaluateAll(xs=>xs.length>0&&xs.every(a=>a.getAttribute('href').startsWith('tel:'))));
-  const trigger=page.locator('.hero [data-messenger]');await trigger.click();
+  const trigger=page.locator('#consult [data-messenger]');await trigger.click();
   const dialog=page.locator('#messengers');assert.equal(await dialog.evaluate(e=>e.open),true);
   assert.equal(await dialog.locator('input,form,textarea,[type=submit]').count(),0);
   assert.equal(await dialog.locator('.messenger-links a').count(),2);
