@@ -26,7 +26,7 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
    await page.waitForSelector('#steps .play');
    const delays=await page.locator('#steps svg').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).animationDelay));
    assert.deepEqual(delays,width===390 ? ['0s','0.5s','1s','1.5s'] : ['0s','0.85s','1.7s','2.55s']);
-   assert.match(await page.locator('#steps li').nth(2).textContent(),/Осмотр и помощь/);
+   assert.match(await page.locator('#steps li').nth(2).textContent(),/Осмотр и стабилизация состояния/);
    assert.equal(await page.locator('#steps svg').last().evaluate(el=>getComputedStyle(el).transform),'none');
    await page.emulateMedia({reducedMotion:'reduce'});
    assert.equal(await page.locator('#steps svg').first().evaluate(el=>getComputedStyle(el).animationName),'none');
@@ -37,6 +37,11 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
   assert.equal(await page.locator('#hero .offer strong').textContent(),'от 3 400 ₽');
   assert.equal(await page.locator('#prices summary small').count(),3);
   assert.equal(await page.locator('#prices li').filter({hasText:'в течение 5 минут'}).count(),3);
+  assert.match(await page.locator('#steps li').last().textContent(),/Сопровождение/);
+  assert.deepEqual(await page.locator('.benefits span').allTextContents(),['Строго конфиденциально','Собственный стационар','Опытные врачи']);
+  const backgrounds=await page.locator('#hero .actions .button,#protocol,footer').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).backgroundColor));
+  assert.equal(backgrounds.length,3);
+  assert.equal(new Set(backgrounds).size,1);
   const expectedPackages=[8,10,10];
   for(let i=0;i<3;i++)assert.equal(await page.locator('#prices .card').nth(i).locator('li').count(),expectedPackages[i]);
   for(const width of [320,375,768,1440,1920]){
