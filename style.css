@@ -144,3 +144,16 @@ h1{font-size:clamp(51px,15vw,84px);margin:14px 0 18px}
  #steps li:nth-child(3){align-items:flex-start}
  #steps li:nth-child(3):after{top:52px;height:calc(100% - 28px)}
 }
+.intro{container-type:inline-size}
+#hero h1{font-size:10cqw;line-height:1.08;letter-spacing:-.045em;margin: .56em 0}
+.license-open{padding:0;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px}
+footer nav .license-open{font-size:13px;font-weight:600}
+.license-open:hover{color:var(--sage)}
+.license-open:focus-visible{outline-color:white}
+#image-dialog .license-details{margin-top:24px}
+#image-dialog img{height:auto}
+@media(max-width:767px){
+ #steps li:nth-child(4){align-items:flex-start}
+ #image-dialog{padding-inline:14px}
+ #image-dialog h2{font-size:23px}
+}
