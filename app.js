@@ -61,7 +61,7 @@ const steps = [
 const processSection = `<section id="steps" class="sage"><div class="container"><h2>Как проходит вызов</h2><ol>${steps.map(([label,path],i)=>`<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>0${i+1} ${label}</span></li>`).join('')}</ol></div></section>`;
 const situations=wrap('situations','Когда нужна помощь','Когда стоит обратиться за помощью',`<div class="split"><ol class="situations">${block(4).match(/^\d\d\. .+$/gm).map(s=>`<li>${esc(s.slice(4))}</li>`).join('')}</ol>${image('at-home.webp','Мужчина со стаканом воды дома','scene')}</div>`,'white');
 const promo = `<aside id="promotion" class="container promotion"><div><p class="eyebrow">Круглосуточная помощь</p><h2>Сколько будет стоить помощь?</h2><p>Назовите адрес и расскажите о состоянии пациента. Уточним время приезда и предварительную стоимость.</p></div>${cta('Обсудить ситуацию',true)}</aside>`;
-const services=wrap('services','Услуги','Стоимость помощи',cards(bodyAfterTitle(7).replace('только при только при','только при'),'services'));
+const services=wrap('services','Услуги','Стоимость',cards(bodyAfterTitle(7).replace('только при только при','только при'),'services'));
 const formatText=bodyAfterTitle(8), formatNote=formatText.slice(formatText.indexOf('Окончательное решение'));
 const format=wrap('format','Безопасный формат','Дом или стационар: врач определит безопасный формат помощи',cards(formatText.slice(0,formatText.indexOf('Окончательное решение')).replace('Первичная точка принятия решенияОсмотр','Первичная точка принятия решения — осмотр'),'format')+`<p class="price-note">${esc(formatNote)}</p>`,'sage');
 const specialistCards = team.specialists.map(({name, position, image: photo}) => `
@@ -100,10 +100,21 @@ const trust=wrap('trust','Наш подход','Почему нам доверя
 const results=wrap('results','После обращения','Результат обращения',cards(bodyAfterTitle(14),'results'));
 const family=wrap('family','Поддержка семьи','Близкий отказывается обращаться к врачу?',`<div class="split"><div class="family-copy"><p>${esc(view.family.description)}</p>${cta('Помочь убедить близкого',true)}</div>${image('support.webp','Консультация и поддержка семьи','scene')}</div>`,'dark');
 const licenseButton = label=>`<button class="license-open" aria-haspopup="dialog" aria-controls="image-dialog">${esc(label)}</button>`;
-const licenseContent = `<h2 id="license-title">Лицензия Минздрава</h2><div class="license-tabs" role="group" aria-label="Листы лицензии"><button data-sheet="0" class="active" aria-pressed="true">Лист 1</button><button data-sheet="1" aria-pressed="false">Лист 2</button></div><img id="license-sheet" src="assets/reference/3c6bec797b-gyq42ttmdz01iuh91qmyx2m1r00hamzy.png" alt="Лицензия ООО ПСКЛИНИКА, лист 1" width="480" height="640" loading="lazy"><div class="license-details">${markdown(bodyAfterTitle(16))}</div>`;
+const licenseTabs = `<div class="license-tabs" role="group" aria-label="Листы лицензии"><button data-sheet="0" class="active" aria-pressed="true">Лист 1</button><button data-sheet="1" aria-pressed="false">Лист 2</button></div>`;
+const licenseImage = `<img data-license-page src="assets/reference/3c6bec797b-gyq42ttmdz01iuh91qmyx2m1r00hamzy.png" alt="Лицензия ООО ПСКЛИНИКА, лист 1" width="480" height="640" loading="lazy">`;
+const license = wrap('license','Документы','Лицензия Минздрава',`
+ <div class="split">
+  <div>${licenseTabs}
+   <button class="license-zoom license-trigger" aria-haspopup="dialog" aria-controls="image-dialog">
+    ${licenseImage}<span>Увеличить ↗</span>
+   </button>
+  </div>
+  <div class="license-details">${markdown(bodyAfterTitle(16))}</div>
+ </div>`,'white');
+const licenseContent = `<h2 id="license-title">Лицензия Минздрава</h2>${licenseTabs}${licenseImage}`;
 const faqs=wrap('faq','Вопросы и ответы','Частые вопросы',`<div class="faq-list">${faq.map(([q,a])=>`<details><summary>${esc(q)}<span aria-hidden="true">+</span></summary><p>${esc(a)}</p></details>`).join('')}</div><p class="faq-contact">Если вопросы останутся — свяжитесь с нами по телефону: ${phone()}</p>`);
 const consult=wrap('consult','Консультация 24/7','Не знаете, какая помощь нужна?',`<div class="split"><div><p>${esc(view.consultation.description)}</p><div class="consult-person">${image(administratorPhoto,administratorPhotoAlt,'consult-photo')}<div><strong>Дежурный специалист</strong>${phone()}<small>На связи круглосуточно</small></div></div></div><div><h3>Свяжитесь с дежурным специалистом</h3><p>Позвоните нам или напишите в удобный мессенджер.</p>${cta('Позвонить специалисту')}${messengerAction()}</div></div>`,'sage');
-document.querySelector('#app').innerHTML = `<header><div class="container header-main"><a href="#hero" aria-label="На главную">${logo}</a><nav id="main-nav" aria-label="Навигация"><a href="#steps">Как проходит вызов</a><a href="#services">Стоимость</a><a href="#faq">Вопросы</a></nav><div class="header-phone"><img src="assets/icons/phone.svg" width="22" alt="">${phone('Позвонить')}</div><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><img src="assets/icons/menu.svg" width="24" height="24" alt=""></button></div></header><main id="main">${hero}${processSection}${situations}${view.showCareFormat ? format : ""}${protocol}${services}${prices}${results}${family}${specialists}${reviewsSection}${trust}${promo}${faqs}${consult}</main><footer id="contacts"><div class="container"><div class="footer-top"><div><p class="eyebrow">На связи круглосуточно</p><h2>Остались вопросы?</h2></div><div class="footer-contact-actions">${cta('Позвонить',true)}${messengerAction()}</div></div><div class="footer-bottom"><a href="#hero">${logo}</a><nav aria-label="Навигация в подвале">${navHTML()}</nav></div><p>${esc(config.contacts.address)}</p><p class="legal">©2008—2026 ${esc(config.legal.entity)} · ОГРН: ${esc(config.legal.ogrn)} · ИНН: ${esc(config.legal.inn)}<br>${licenseButton("Лицензия № "+config.legal.license)} · <a href="${esc(config.legal.privacyUrl)}" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></p></div></footer><div class="mobile-bar">${phone('Позвонить','button secondary')}${cta()}</div><dialog id="messengers" aria-labelledby="messengers-title"><button class="dialog-close" aria-label="Закрыть выбор мессенджера">×</button><h2 id="messengers-title">Напишите нам</h2><p>Выберите удобный мессенджер</p><div class="messenger-links">${config.contacts.messengers.map(m=>`<a class="button secondary" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.label)}</a>`).join('')}</div></dialog><dialog id="image-dialog" aria-labelledby="license-title"><button class="dialog-close" aria-label="Закрыть документ">×</button>${licenseContent}</dialog>`;
+document.querySelector('#app').innerHTML = `<header><div class="container header-main"><a href="#hero" aria-label="На главную">${logo}</a><nav id="main-nav" aria-label="Навигация"><a href="#steps">Как проходит вызов</a><a href="#services">Стоимость</a><a href="#faq">Вопросы</a></nav><div class="header-phone"><img src="assets/icons/phone.svg" width="22" alt="">${phone('Позвонить')}</div><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><img src="assets/icons/menu.svg" width="24" height="24" alt=""></button></div></header><main id="main">${hero}${processSection}${situations}${view.showCareFormat ? format : ""}${protocol}${services}${prices}${results}${family}${specialists}${reviewsSection}${trust}${promo}${license}${faqs}${consult}</main><footer id="contacts"><div class="container"><div class="footer-top"><div><p class="eyebrow">На связи круглосуточно</p><h2>Остались вопросы?</h2></div><div class="footer-contact-actions">${cta('Позвонить',true)}${messengerAction()}</div></div><div class="footer-bottom"><a href="#hero">${logo}</a><nav aria-label="Навигация в подвале">${navHTML()}</nav></div><p>${esc(config.contacts.address)}</p><p class="legal">©2008—2026 ${esc(config.legal.entity)} · ОГРН: ${esc(config.legal.ogrn)} · ИНН: ${esc(config.legal.inn)}<br>${licenseButton("Лицензия № "+config.legal.license)} · <a href="${esc(config.legal.privacyUrl)}" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></p></div></footer><div class="mobile-bar">${phone('Позвонить','button secondary')}${cta()}</div><dialog id="messengers" aria-labelledby="messengers-title"><button class="dialog-close" aria-label="Закрыть выбор мессенджера">×</button><h2 id="messengers-title">Напишите нам</h2><p>Выберите удобный мессенджер</p><div class="messenger-links">${config.contacts.messengers.map(m=>`<a class="button secondary" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.label)}</a>`).join('')}</div></dialog><dialog id="image-dialog" aria-labelledby="license-title"><button class="dialog-close" aria-label="Закрыть документ">×</button>${licenseContent}</dialog>`;
 const timeline = document.querySelector('#steps ol');
 if ('IntersectionObserver' in window) {
  const observer = new IntersectionObserver(entries=>{
@@ -148,8 +159,20 @@ for(const dialog of [messengers,imageDialog]) {
 }
 document.querySelectorAll('[data-messenger]').forEach(b=>b.addEventListener('click',()=>openDialog(messengers)));
 const sheets=['3c6bec797b-gyq42ttmdz01iuh91qmyx2m1r00hamzy.png','4ff7489b45-7x6h1c07ula8xib5ieg54pgtpytlrhvp.png'];
-document.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#license-sheet').src='assets/reference/'+sheets[+b.dataset.sheet];document.querySelector('#license-sheet').alt=`Лицензия ООО ПСКЛИНИКА, лист ${+b.dataset.sheet+1}`;document.querySelectorAll('[data-sheet]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});}));
-document.querySelectorAll('.license-open').forEach(button=>button.addEventListener('click',()=>{
+const sheetButtons = document.querySelectorAll('[data-sheet]');
+sheetButtons.forEach(button=>button.addEventListener('click',()=>{
+ const index = Number(button.dataset.sheet);
+ document.querySelectorAll('[data-license-page]').forEach(img=>{
+  img.src='assets/reference/'+sheets[index];
+  img.alt=`Лицензия ООО ПСКЛИНИКА, лист ${index+1}`;
+ });
+ sheetButtons.forEach(tab=>{
+  const active=Number(tab.dataset.sheet)===index;
+  tab.classList.toggle('active',active);
+  tab.setAttribute('aria-pressed',String(active));
+ });
+}));
+document.querySelectorAll('.license-open,.license-trigger').forEach(button=>button.addEventListener('click',()=>{
  openDialog(imageDialog);
  imageDialog.scrollTop=0;
 }));
