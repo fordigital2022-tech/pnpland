@@ -15,8 +15,8 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
   page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:3177/'))outbound.push(r.url());});
   await page.goto('http://127.0.0.1:3177');await page.waitForSelector('h1');
   assert.equal(await page.locator('h1').count(),1);
-  for(const [selector,count] of [['#services .card',5],['#prices .card',3],['.doctor',4],['.review',20],['#faq details',8],['.ratings a',5]])assert.equal(await page.locator(selector).count(),count,selector);
-  assert.deepEqual(await page.locator('main>section,main>aside').evaluateAll(xs=>xs.map(x=>x.id)),['hero', 'steps', 'situations', 'protocol', 'services', 'prices', 'results', 'family', 'specialists', 'reviews', 'trust', 'promotion', 'license', 'faq', 'consult']);
+  for(const [selector,count] of [['#services .card',5],['#prices .card',3],['.doctor',4],['.review',19],['#faq details',8],['.ratings a',5]])assert.equal(await page.locator(selector).count(),count,selector);
+  assert.deepEqual(await page.locator('main>section,main>aside').evaluateAll(xs=>xs.map(x=>x.id)),['hero', 'steps', 'situations', 'protocol', 'services', 'prices', 'results', 'family', 'specialists', 'reviews', 'trust', 'promotion', 'faq', 'consult']);
   assert.equal(await page.locator('#hero .benefits li').count(),3);
   assert.equal(await page.locator('#trust .facts svg').count(),3);
   assert.equal(await page.locator('#steps li').count(),4);
@@ -49,22 +49,22 @@ const server = spawn('python3', ['-m','http.server','3177','--bind','127.0.0.1',
    await page.evaluate(async()=>{for(const img of document.images)if(img.src)img.loading='eager';await Promise.all([...document.images].filter(x=>x.src).map(i=>i.decode()));});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow at ${width}`);
   }
-  console.log('PASS: section order, 5 services, full 3 packages, 4 field team members, 20 unique reviews, 5 ratings, 8 FAQs; images and responsive widths 320–1920.');
+  console.log('PASS: section order, 5 services, full 3 packages, 4 field team members, 19 unique reviews, 5 ratings, 8 FAQs; images and responsive widths 320–1920.');
   await page.locator('details summary').first().focus();await page.keyboard.press('Enter');assert.equal(await page.locator('details').first().getAttribute('open'),'');
   const rail=page.locator('#team-rail');await rail.focus();await page.keyboard.press('ArrowRight');assert.ok(await rail.evaluate(el=>el.scrollLeft)>0);
   assert.equal(await page.locator('footer .license-open').count(),2);
   assert.equal(await page.locator('h1').textContent(),'Скорая наркологическая помощь');
   assert.equal(await page.locator('h1').evaluate(el=>getComputedStyle(el).color),'rgb(49, 87, 70)');
   assert.equal(await page.locator('#services h2').textContent(),'Стоимость');
-  await page.locator('#license [data-sheet="1"]').click();
-  assert.match(await page.locator('#license [data-license-page]').getAttribute('src'),/4ff7489b45/);
-  for (const trigger of await page.locator('.license-zoom,footer .license-open').all()) {
+  assert.equal(await page.locator('.review').filter({hasText:'Ida Deiss'}).count(),0);
+  assert.equal(await page.locator('.doctor').filter({hasText:'Сахаров Сергей'}).locator('p').textContent(),'Врач выездной службы');
+  for (const trigger of await page.locator('footer .license-open').all()) {
    await trigger.click();
    await page.waitForSelector('#image-dialog[open]');
    for(const [index,pattern] of [[1,/4ff7489b45/],[0,/3c6bec797b/]]){
-    await page.locator('#image-dialog [data-sheet="'+index+'"]').click();
-    await page.locator('#image-dialog [data-license-page]').evaluate(img=>img.decode());
-    assert.match(await page.locator('#image-dialog [data-license-page]').getAttribute('src'),pattern);
+    await page.locator('[data-sheet="'+index+'"]').click();
+    await page.locator('#license-sheet').evaluate(img=>img.decode());
+    assert.match(await page.locator('#license-sheet').getAttribute('src'),pattern);
    }
    await page.keyboard.press('Escape');
    assert.ok(await trigger.evaluate(e=>e===document.activeElement));
